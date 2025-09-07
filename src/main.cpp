@@ -28,8 +28,8 @@ struct Config {
     int mqtt_port = 1883;
     String mqtt_user;
     String mqtt_password;
-    String mqtt_radar_topic = "patio/sensor/presence";
-    String mqtt_button_topic = "patio/sensor/button";
+    String mqtt_radar_topic = "patio/presence";
+    String mqtt_button_topic = "patio/button";
     int radar_range = 5;
     String trusted_devices[10];
     int trusted_device_count = 0;
@@ -86,7 +86,7 @@ void setup() {
     setupWebServer();
     setupDNS();
     
-    Serial.println("Patio Sensor Started!");
+    Serial.println("Varanda-inator Started!");
     Serial.println("IP Address: " + WiFi.localIP().toString());
 }
 
@@ -109,7 +109,7 @@ void loop() {
 }
 
 void loadConfig() {
-    preferences.begin("patio-sensor", false);
+    preferences.begin("Varanda-inator", false);
     
     config.wifi_ssid = preferences.getString("wifi_ssid", "");
     config.wifi_password = preferences.getString("wifi_password", "");
@@ -117,8 +117,8 @@ void loadConfig() {
     config.mqtt_port = preferences.getInt("mqtt_port", 1883);
     config.mqtt_user = preferences.getString("mqtt_user", "");
     config.mqtt_password = preferences.getString("mqtt_password", "");
-    config.mqtt_radar_topic = preferences.getString("mqtt_radar_topic", "patio/sensor/presence");
-    config.mqtt_button_topic = preferences.getString("mqtt_button_topic", "patio/sensor/button");
+    config.mqtt_radar_topic = preferences.getString("mqtt_radar_topic", "patio/presence");
+    config.mqtt_button_topic = preferences.getString("mqtt_button_topic", "patio/button");
     config.radar_range = preferences.getInt("radar_range", 5);
     
     // Load trusted devices
@@ -131,7 +131,7 @@ void loadConfig() {
 }
 
 void saveConfig() {
-    preferences.begin("patio-sensor", false);
+    preferences.begin("Varanda-inator", false);
     
     preferences.putString("wifi_ssid", config.wifi_ssid);
     preferences.putString("wifi_password", config.wifi_password);
@@ -181,7 +181,7 @@ void setupWiFi() {
 
 void setupCaptivePortal() {
     WiFi.mode(WIFI_AP);
-    WiFi.softAP("PatioSensor", "patio123");
+    WiFi.softAP("Varanda-inator", "evilincorporation");
     
     IPAddress apIP(192, 168, 4, 1);
     IPAddress netMsk(255, 255, 255, 0);
@@ -190,13 +190,13 @@ void setupCaptivePortal() {
     dnsServer.start(53, "*", apIP);
     
     Serial.println("Captive portal started");
-    Serial.println("Connect to WiFi network: PatioSensor");
+    Serial.println("Connect to WiFi network: Varanda-inator");
     Serial.print("IP address: ");
     Serial.println(WiFi.softAPIP());
 }
 
 void setupOTA() {
-    ArduinoOTA.setHostname("patio-sensor");
+    ArduinoOTA.setHostname("Varanda-inator");
     
     ArduinoOTA.onStart([]() {
         String type;

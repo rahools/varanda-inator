@@ -1,6 +1,6 @@
-# Patio Sensor
+# Varanda-inator Sensor
 
-ESP32-C6 based sensor for patio presence detection and electronic lock control.
+ESP32-C6 based sensor for human presence detection and electronic lock control.
 
 ## Features
 
@@ -17,7 +17,6 @@ ESP32-C6 based sensor for patio presence detection and electronic lock control.
 - HMMD mmWave radar sensor
 - Capacitive touch sensor
 - Coin vibration motor (haptic feedback)
-- AC-DC 5V converter
 
 ## Pin Configuration
 
@@ -39,7 +38,7 @@ ESP32-C6 based sensor for patio presence detection and electronic lock control.
 ### Initial Setup
 
 1. Power on the device
-2. Connect to WiFi network "PatioSensor" with password "patio123"
+2. Connect to WiFi network "Varanda-inator" with password "evilincorporation"
 3. Navigate to http://192.168.4.1 to access the configuration portal
 4. Configure WiFi settings, MQTT broker, and other preferences
 
@@ -51,8 +50,8 @@ ESP32-C6 based sensor for patio presence detection and electronic lock control.
 
 ## MQTT Topics
 
-- **Presence Detection**: `patio/sensor/presence` (JSON: `{"presence":true/false,"timestamp":...}`)
-- **Button Press**: `patio/sensor/button` (JSON: `{"action":"unlock","trusted_device_found":true/false,"timestamp":...}`)
+- **Presence Detection**: `patio/presence` (JSON: `{"presence":true/false,"timestamp":...}`)
+- **Button Press**: `patio/button` (JSON: `{"action":"unlock","trusted_device_found":true/false,"timestamp":...}`)
 
 ## JSON Configuration
 
@@ -80,8 +79,8 @@ pio device monitor
 ## OTA Updates
 
 When connected to WiFi, the device will be available for OTA updates:
-- Hostname: `patio-sensor.local`
-- PlatformIO: `pio run --target upload --upload-port patio-sensor.local`
+- Hostname: `varanda-inator.local`
+- PlatformIO: `pio run --target upload --upload-port varanda-inator.local`
 
 ## Troubleshooting
 

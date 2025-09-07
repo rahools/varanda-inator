@@ -1,6 +1,6 @@
-# About Patio Sensor
+# About Varanda-inator
 
-Patio sensor is seed xiao esp32c6 based device that would be mounted in my patio. It's has two main purposes:
+Varanda-inator is seed xiao esp32c6 based device that would be mounted in my patio. It's has two main purposes:
 1. Detect the presence of people in the patio, publish that to mqtt topic.
 2. Act as button to control electronic locks in the patio. (using mqtt)
 

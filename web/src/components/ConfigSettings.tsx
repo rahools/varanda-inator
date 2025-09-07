@@ -31,7 +31,7 @@ export function ConfigSettings({ config, onConfigChange, onSave }: ConfigSetting
       <div className="space-y-3">
         <h2 className="text-3xl font-bold tracking-tight">Settings</h2>
         <p className="text-lg text-muted-foreground">
-          Configure your patio sensor network and system parameters
+          Configure your Varanda-inator's network and system parameters
         </p>
       </div>
 
@@ -158,7 +158,7 @@ export function ConfigSettings({ config, onConfigChange, onSave }: ConfigSetting
                   type="text"
                   value={config.mqtt_radar_topic}
                   onChange={(e) => handleChange('mqtt_radar_topic', e.target.value)}
-                  placeholder="patio/sensor/presence"
+                  placeholder="patio/presence"
                   className="text-base py-3"
                 />
               </div>
@@ -169,7 +169,7 @@ export function ConfigSettings({ config, onConfigChange, onSave }: ConfigSetting
                   type="text"
                   value={config.mqtt_button_topic}
                   onChange={(e) => handleChange('mqtt_button_topic', e.target.value)}
-                  placeholder="patio/sensor/button"
+                  placeholder="patio/button"
                   className="text-base py-3"
                 />
               </div>

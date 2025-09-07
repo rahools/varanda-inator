@@ -3,7 +3,7 @@
 BLEManager::BLEManager() {}
 
 void BLEManager::begin() {
-    NimBLEDevice::init("PatioSensor");
+    NimBLEDevice::init("Varanda-inator");
 }
 
 bool BLEManager::scanForTrustedDevices(String* trustedDevices, int deviceCount) {

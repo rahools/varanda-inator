@@ -61,7 +61,7 @@ export function OTASection({ onFirmwareUpload, onSPIFFSUpload }: OTASectionProps
       <div className="space-y-3">
         <h2 className="text-3xl font-bold tracking-tight">Over-the-Air Updates</h2>
         <p className="text-lg text-muted-foreground">
-          Keep your patio sensor up-to-date with the latest features and improvements
+          Keep Varanda-inator up-to-date with the latest features and improvements
         </p>
       </div>
 

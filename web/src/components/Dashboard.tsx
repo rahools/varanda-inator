@@ -19,7 +19,7 @@ export function Dashboard({ status, onRefresh }: DashboardProps) {
       <div className="space-y-3">
         <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
         <p className="text-lg text-muted-foreground">
-          Real-time monitoring of your patio sensor system
+          Real-time monitoring of Varanda-inator
         </p>
       </div>
 

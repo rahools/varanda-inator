@@ -48,7 +48,7 @@ bool MQTTManager::reconnect() {
     }
     
     Serial.print("Attempting MQTT connection...");
-    String clientId = "PatioSensor-" + String(random(0xffff), HEX);
+    String clientId = "Varanda-inator-" + String(random(0xffff), HEX);
     
     bool connected = false;
     if (_username && strlen(_username) > 0) {
