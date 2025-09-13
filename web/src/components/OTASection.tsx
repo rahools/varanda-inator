@@ -1,8 +1,8 @@
 import { useState } from 'preact/hooks';
+import * as Preact from 'preact';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Upload, FileText, Smartphone, Webhook } from 'lucide-react';
+import { Upload, Smartphone, Webhook } from 'lucide-react';
 
 interface OTASectionProps {
   onFirmwareUpload: (file: File) => void;
@@ -10,42 +10,12 @@ interface OTASectionProps {
 }
 
 export function OTASection({ onFirmwareUpload, onSPIFFSUpload }: OTASectionProps) {
-  const [isUploading, setIsUploading] = useState(false);
-  const [uploadProgress, setUploadProgress] = useState(0);
-  const [activeTab, setActiveTab] = useState<'firmware' | 'spiffs'>('firmware');
+  const [isUploading] = useState(false);
+  const [uploadProgress] = useState(0);
 
-  const handleFileUpload = async (file: File, type: 'firmware' | 'spiffs') => {
-    if (!file) return;
 
-    setIsUploading(true);
-    setUploadProgress(0);
-
-    try {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('type', type);
-
-      const response = await fetch('/api/ota', {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (response.ok) {
-        alert(`${type === 'firmware' ? 'Firmware' : 'SPIFFS'} upload successful! Device will restart.`);
-      } else {
-        throw new Error('Upload failed');
-      }
-    } catch (error) {
-      console.error('Upload error:', error);
-      alert('Upload failed. Please try again.');
-    } finally {
-      setIsUploading(false);
-      setUploadProgress(0);
-    }
-  };
-
-  const handleFileSelect = (e: Event, type: 'firmware' | 'spiffs') => {
-    const target = e.target as HTMLInputElement;
+  const handleFileSelect = (e: Preact.JSX.TargetedEvent<HTMLInputElement>, type: 'firmware' | 'spiffs') => {
+    const target = e.currentTarget;
     const file = target.files?.[0];
     if (file) {
       if (type === 'firmware') {

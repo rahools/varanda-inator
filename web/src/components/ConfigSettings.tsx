@@ -55,7 +55,7 @@ export function ConfigSettings({ config, onConfigChange, onSave }: ConfigSetting
                   id="wifi-ssid"
                   type="text"
                   value={config.wifi_ssid}
-                  onChange={(e) => handleChange('wifi_ssid', e.target.value)}
+                  onChange={(e) => handleChange('wifi_ssid', (e.target as HTMLInputElement).value)}
                   placeholder="Your WiFi network name"
                   className="text-base py-3"
                 />
@@ -66,7 +66,7 @@ export function ConfigSettings({ config, onConfigChange, onSave }: ConfigSetting
                   id="wifi-password"
                   type="password"
                   value={config.wifi_password}
-                  onChange={(e) => handleChange('wifi_password', e.target.value)}
+                  onChange={(e) => handleChange('wifi_password', (e.target as HTMLInputElement).value)}
                   placeholder="WiFi password"
                   className="text-base py-3"
                 />
@@ -94,7 +94,7 @@ export function ConfigSettings({ config, onConfigChange, onSave }: ConfigSetting
                   id="mqtt-server"
                   type="text"
                   value={config.mqtt_server}
-                  onChange={(e) => handleChange('mqtt_server', e.target.value)}
+                  onChange={(e) => handleChange('mqtt_server', (e.target as HTMLInputElement).value)}
                   placeholder="mqtt.example.com"
                   className="text-base py-3"
                 />
@@ -105,7 +105,7 @@ export function ConfigSettings({ config, onConfigChange, onSave }: ConfigSetting
                   id="mqtt-port"
                   type="number"
                   value={config.mqtt_port}
-                  onChange={(e) => handleChange('mqtt_port', parseInt(e.target.value) || 1883)}
+                  onChange={(e) => handleChange('mqtt_port', parseInt((e.target as HTMLInputElement).value) || 1883)}
                   placeholder="1883"
                   className="text-base py-3"
                 />
@@ -118,7 +118,7 @@ export function ConfigSettings({ config, onConfigChange, onSave }: ConfigSetting
                   id="mqtt-user"
                   type="text"
                   value={config.mqtt_user}
-                  onChange={(e) => handleChange('mqtt_user', e.target.value)}
+                  onChange={(e) => handleChange('mqtt_user', (e.target as HTMLInputElement).value)}
                   placeholder="MQTT username"
                   className="text-base py-3"
                 />
@@ -129,7 +129,7 @@ export function ConfigSettings({ config, onConfigChange, onSave }: ConfigSetting
                   id="mqtt-password"
                   type="password"
                   value={config.mqtt_password}
-                  onChange={(e) => handleChange('mqtt_password', e.target.value)}
+                  onChange={(e) => handleChange('mqtt_password', (e.target as HTMLInputElement).value)}
                   placeholder="MQTT password"
                   className="text-base py-3"
                 />
@@ -157,7 +157,7 @@ export function ConfigSettings({ config, onConfigChange, onSave }: ConfigSetting
                   id="radar-topic"
                   type="text"
                   value={config.mqtt_radar_topic}
-                  onChange={(e) => handleChange('mqtt_radar_topic', e.target.value)}
+                  onChange={(e) => handleChange('mqtt_radar_topic', (e.target as HTMLInputElement).value)}
                   placeholder="patio/presence"
                   className="text-base py-3"
                 />
@@ -168,7 +168,7 @@ export function ConfigSettings({ config, onConfigChange, onSave }: ConfigSetting
                   id="button-topic"
                   type="text"
                   value={config.mqtt_button_topic}
-                  onChange={(e) => handleChange('mqtt_button_topic', e.target.value)}
+                  onChange={(e) => handleChange('mqtt_button_topic', (e.target as HTMLInputElement).value)}
                   placeholder="patio/button"
                   className="text-base py-3"
                 />
@@ -196,7 +196,7 @@ export function ConfigSettings({ config, onConfigChange, onSave }: ConfigSetting
                   min="1"
                   max="10"
                   value={config.radar_range}
-                  onChange={(e) => handleChange('radar_range', parseInt(e.target.value) || 5)}
+                  onChange={(e) => handleChange('radar_range', parseInt((e.target as HTMLInputElement).value) || 5)}
                   placeholder="5"
                   className="text-base py-3"
                 />

@@ -1,8 +1,8 @@
-import * as React from "react"
+import * as Preact from "preact"
 
 import { cn } from "@/lib/utils"
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+function Input({ className, type, ...props }: Preact.JSX.HTMLAttributes<HTMLInputElement> & { type?: string }) {
   return (
     <input
       type={type}
